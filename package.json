@@ -1,0 +1,101 @@
+{
+  "name": "antigravity-quota-meter",
+  "displayName": "Antigravity Quota Meter",
+  "description": "Antigravity IDEのステータスバーアイコンから、各モデルの残量（%）と復活までの残り時間（あと Xh Ym）をQuickPickで素早く確認できる拡張機能",
+  "version": "0.2.3",
+  "author": "issyxissy",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/issyxissy/antigravity-quota-meter.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityQuota.showQuickPick",
+        "title": "Antigravity Quota: モデル残量と復活時間を表示"
+      },
+      {
+        "command": "antigravityQuota.refresh",
+        "title": "Antigravity Quota: 残量情報を今すぐ更新"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Quota Meter",
+      "properties": {
+        "antigravityQuota.autoRefreshIntervalSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "バックグラウンドでステータスバーアイコンの警告状態を更新する間隔（秒、最小実効間隔 15 秒）。0 を指定するとクリック時のみ取得します。"
+        },
+        "antigravityQuota.warningThresholdPercent": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 99,
+          "description": "ステータスバーアイコンを警告色で表示する残量しきい値（%）。"
+        },
+        "antigravityQuota.colorizeStatusBarIcon": {
+          "type": "boolean",
+          "default": true,
+          "description": "枯渇（0%）または残量低下時にステータスバーアイコンの色を警告・エラー色に変更するかどうか（icon モード時）。"
+        },
+        "antigravityQuota.statusBarStyle": {
+          "type": "string",
+          "enum": ["models", "icon"],
+          "default": "models",
+          "enumDescriptions": [
+            "モデルグループごとに独立したステータスバー項目を短縮形とアイコンで表示します。",
+            "従来のアイコンのみのシンプルな表示にします。"
+          ],
+          "description": "ステータスバーの表示スタイル。"
+        },
+        "antigravityQuota.defaultViewMode": {
+          "type": "string",
+          "enum": ["grouped", "individual"],
+          "default": "grouped",
+          "enumDescriptions": [
+            "残量と復活時刻を共有しているクォータプール単位で自動的にまとめて表示します（推奨）。",
+            "すべてのモデル・思考ティアを1件ずつ個別に表示します。"
+          ],
+          "description": "QuickPickを開いたときの初期表示モード（QuickPick右上のボタンからもいつでも切り替え可能です）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node esbuild.mjs",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "eslint": "^10.0.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "glob": "^15.0.2",
+    "minimatch": "^11.0.11"
+  }
+}
